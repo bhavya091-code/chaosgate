@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LOGIN HELL | Enter If You Dare</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chaos.css">
+</head>
+
+<body>
+
+    <div class="background">
+
+        <div class="login-container">
+
+            <div class="skull">💀</div>
+
+            <h1>LOGIN HELL</h1>
+
+            <p class="tagline">
+                ENTER IF YOU DARE.
+            </p>
+
+            <div class="warning">
+                ⚠ WARNING: Your peace ends here.
+            </div>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="username">USERNAME</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">PASSWORD</label>
+
+                    <div class="password-box">
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="togglePassword"
+                            class="show-btn"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <p class="forgot">
+                    <a href="#" id="forgotPassword">
+                        Forgot password? Good luck.
+                    </a>
+                </p>
+
+                <button type="submit" class="login-btn">
+                    ENTER HELL
+                </button>
+
+<!-- Fake loading section -->
+<div id="loadingBox" class="loading-box">
+
+    <p id="loadingText">Preparing your nightmare...</p>
+
+    <div class="progress-track">
+        <div id="progressBar" class="progress-bar"></div>
+    </div>
+
+    <p id="progressNumber">0%</p>
+
+</div>
+
+<!-- Snake animation area -->
+<div id="snakeArena" class="snake-arena"></div>
+
+
+            </form>
+
+            <p id="message" class="message" aria-live="polite"></p>
+
+            <div class="footer">
+                <p>© 2026 LOGIN HELL</p>
+                <p>We make logging in unnecessarily difficult.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fake statistics panel -->
+    <div class="stats-panel">
+        <h3>📊 VERY IMPORTANT STATS</h3>
+        <p>Victims online: <span id="visitors">9999</span></p>
+        <p>Unnecessary clicks: <span id="clicks">0</span></p>
+        <p>Happiness level: <span id="happiness">100%</span></p>
+    </div>
+
+    <!-- Advertisement container -->
+    <div id="adLayer"></div>
+
+    <!-- Random notification -->
+    <div id="notification" class="notification">
+        <span id="notificationText"></span>
+        <button id="closeNotification">✕</button>
+    </div>
+
+
+    <!-- Connect JavaScript file -->
+    <script src="script.js"></script>
+    <script src="chaos.js"></script>
+
+
+</body>
+</html>
