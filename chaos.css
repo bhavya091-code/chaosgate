@@ -1,0 +1,655 @@
+
+/* ==================================
+   CHAOSGATE - HELLBOT AI
+================================== */
+
+.chaos-chat-toggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    padding: 15px 20px;
+    background: #ff0000;
+    color: white;
+    border: 3px dashed yellow;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 0 20px red;
+    animation: chaos-pulse 1.5s infinite;
+}
+
+.chaos-chat-window {
+    display: none;
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 320px;
+    height: 420px;
+    background: #171717;
+    border: 3px solid red;
+    box-shadow: 0 0 25px red;
+    z-index: 1001;
+    flex-direction: column;
+}
+
+.chaos-chat-header {
+    background: #8b0000;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+#chaos-chat-close {
+    background: yellow;
+    color: black;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.chaos-chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chaos-bot-message {
+    background: #420d0d;
+    color: #ff7777;
+    padding: 10px;
+    border-radius: 8px;
+    align-self: flex-start;
+    max-width: 90%;
+    font-size: 13px;
+}
+
+.chaos-user-message {
+    background: #333;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    align-self: flex-end;
+    max-width: 90%;
+    font-size: 13px;
+}
+
+.chaos-chat-form {
+    display: flex;
+    padding: 10px;
+    gap: 5px;
+}
+
+.chaos-chat-form input {
+    min-width: 0;
+    flex: 1;
+}
+
+.chaos-chat-form button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+@keyframes chaos-pulse {
+    50% {
+        box-shadow: 0 0 30px yellow;
+        transform: rotate(2deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .chaos-chat-window {
+        width: calc(100% - 30px);
+        right: 15px;
+        bottom: 15px;
+    }
+}
+/* ==================================
+   FEATURE 2: FAKE SYSTEM CRASH
+================================== */
+
+.chaos-crash-button {
+    position: fixed;
+    bottom: 90px;
+    right: 25px;
+
+    padding: 12px 16px;
+
+    background: yellow;
+    color: black;
+
+    border: 3px solid red;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.chaos-crash-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: #050000;
+    color: red;
+
+    align-items: center;
+    justify-content: center;
+
+    z-index: 5000;
+    text-align: center;
+
+    padding: 20px;
+}
+
+.chaos-crash-content {
+    width: 100%;
+    max-width: 550px;
+
+    padding: 35px 20px;
+
+    border: 2px solid red;
+    box-shadow: 0 0 35px red;
+
+    background: #160000;
+}
+
+.chaos-crash-content h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+    animation: chaos-flicker 0.5s infinite;
+}
+
+.chaos-crash-content h2 {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+#chaos-crash-status {
+    margin: 20px 0;
+    color: white;
+    font-size: 14px;
+}
+
+.chaos-crash-track {
+    width: 100%;
+    height: 20px;
+
+    background: #333;
+    border: 1px solid red;
+
+    overflow: hidden;
+}
+
+#chaos-crash-progress {
+    width: 0%;
+    height: 100%;
+
+    background: red;
+    transition: width 0.3s;
+}
+
+#chaos-crash-percent {
+    margin-top: 12px;
+    color: yellow;
+}
+
+.chaos-recovery-button {
+    margin-top: 25px;
+    padding: 14px 20px;
+
+    background: red;
+    color: white;
+
+    border: none;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+@keyframes chaos-flicker {
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* ==================================
+   FEATURE 3: RANDOM SYSTEM WARNINGS
+================================== */
+
+.chaos-warning-container {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+    z-index: 2000;
+}
+
+.chaos-warning-box {
+    position: absolute;
+
+    top: 18%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 320px;
+    max-width: calc(100% - 30px);
+
+    padding: 18px;
+
+    background: #fff000;
+    color: black;
+
+    border: 4px solid red;
+    box-shadow: 0 0 25px red;
+
+    pointer-events: auto;
+
+    animation: chaos-warning-appear 0.3s ease;
+}
+
+.chaos-warning-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    font-weight: bold;
+    font-size: 15px;
+
+    margin-bottom: 15px;
+}
+
+.chaos-warning-close {
+    background: red;
+    color: white;
+
+    border: none;
+    padding: 5px 9px;
+
+    cursor: pointer;
+}
+
+.chaos-warning-box p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.chaos-warning-action {
+    width: 100%;
+
+    padding: 10px;
+
+    background: black;
+    color: yellow;
+
+    border: 2px solid red;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+@keyframes chaos-warning-appear {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+}
+
+/* ==================================
+   FEATURE 4: CONFIRMATION WINDOWS
+================================== */
+
+.chaos-confirm-trigger {
+    position: fixed;
+    bottom: 155px;
+    right: 25px;
+
+    padding: 12px 16px;
+
+    background: purple;
+    color: white;
+
+    border: 2px dashed yellow;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.chaos-confirm-overlay {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.85);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 6000;
+
+    padding: 20px;
+}
+
+.chaos-confirm-box {
+    width: 100%;
+    max-width: 400px;
+
+    padding: 30px;
+
+    background: #210021;
+    color: white;
+
+    border: 3px solid magenta;
+
+    box-shadow: 0 0 30px purple;
+
+    text-align: center;
+}
+
+.chaos-confirm-box h2 {
+    color: #ff55ff;
+    margin-bottom: 20px;
+}
+
+.chaos-confirm-box p {
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.chaos-confirm-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.chaos-confirm-buttons button {
+    flex: 1;
+    padding: 12px 8px;
+
+    background: red;
+    color: white;
+
+    border: none;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#chaos-confirm-no {
+    background: purple;
+}
+
+#chaos-confirm-response {
+    color: yellow;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* ==================================
+   FEATURE 5: FINAL BOSS
+================================== */
+
+.chaos-boss-trigger {
+    position: fixed;
+    bottom: 220px;
+    right: 25px;
+
+    padding: 13px 16px;
+
+    background: darkred;
+    color: white;
+
+    border: 3px solid red;
+    font-weight: bold;
+
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.chaos-boss-screen {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.96);
+
+    justify-content: center;
+    align-items: center;
+
+    z-index: 7000;
+    padding: 20px;
+}
+
+.chaos-boss-box {
+    width: 100%;
+    max-width: 500px;
+
+    padding: 35px 25px;
+
+    background: #190000;
+    color: white;
+
+    border: 3px solid red;
+
+    box-shadow: 0 0 35px red;
+
+    text-align: center;
+}
+
+.chaos-boss-box h1 {
+    color: red;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.chaos-boss-box h2 {
+    color: yellow;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+#chaos-boss-question {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+#chaos-boss-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.chaos-boss-option,
+#chaos-boss-finish {
+    padding: 13px;
+
+    background: #750000;
+    color: white;
+
+    border: 1px solid red;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.chaos-boss-option:hover,
+#chaos-boss-finish:hover {
+    background: red;
+}
+
+#chaos-boss-feedback {
+    color: yellow;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+#chaos-boss-score {
+    color: #ff7777;
+    margin-top: 15px;
+    font-size: 12px;
+}
+
+/* ======================================
+   FEATURE 6: FAKE SUCCESS SCREEN
+====================================== */
+
+.chaos-ending-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #300000, #050000);
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    padding: 20px;
+}
+
+.chaos-ending-box {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 25px;
+    background: #120000;
+    color: white;
+    border: 3px solid red;
+    box-shadow: 0 0 40px red;
+    text-align: center;
+}
+
+.ending-skull {
+    font-size: 55px;
+}
+
+.chaos-ending-box h1 {
+    color: #ff3333;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.chaos-ending-box h2 {
+    color: yellow;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.chaos-ending-box p {
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.ending-stamp {
+    display: inline-block;
+    margin: 25px 0;
+    padding: 12px 20px;
+    border: 3px dashed lime;
+    color: lime;
+    font-size: 22px;
+    font-weight: bold;
+    transform: rotate(-5deg);
+}
+
+.ending-small {
+    color: #ff7777;
+    font-size: 12px;
+}
+
+#chaos-restart {
+    margin-top: 25px;
+    padding: 15px 20px;
+    background: red;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#chaos-restart:hover {
+    background: darkred;
+}
+
+/* FEATURE 6: FAKE LOGIN SUCCESS */
+
+.chaos-ending-screen {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.97);
+    justify-content: center;
+    align-items: center;
+    z-index: 9000;
+    padding: 20px;
+}
+
+.chaos-ending-box {
+    max-width: 550px;
+    width: 100%;
+    padding: 40px 25px;
+    background: #160000;
+    border: 3px solid red;
+    box-shadow: 0 0 40px red;
+    text-align: center;
+    color: white;
+}
+
+.chaos-ending-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.chaos-ending-box h1 {
+    color: #ff3333;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.chaos-ending-box h2 {
+    color: yellow;
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.chaos-ending-box h3 {
+    color: #ff5555;
+    margin: 25px 0;
+}
+
+.chaos-ending-small {
+    color: #aaa;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+#chaos-ending-restart {
+    padding: 14px 18px;
+    background: red;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+#chaos-ending-restart:hover {
+    background: darkred;
+}
+
+
+
+
