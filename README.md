@@ -78,7 +78,7 @@ CHAOSGATE/
    ```
 
 2. Open the project folder.
-3. Open `firstindex.html` in your browser.
+3. Open `firstIndex.html` in your browser.
 4. Experience the chaos!
 
 
