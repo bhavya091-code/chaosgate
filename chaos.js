@@ -338,3 +338,52 @@
     ].forEach((element) => element.style.display = "none");
 
 })();
+
+
+
+// ===================================
+// CHAOSGATE BACK BUTTON INTERCEPTION
+// ===================================
+
+const backWarning = document.getElementById("backWarning");
+const stayBtn = document.getElementById("stayBtn");
+const leaveBtn = document.getElementById("leaveBtn");
+
+let warningShown = false;
+
+// Create a history entry for the demo
+history.pushState({ chaosgate: true }, "", location.href);
+
+// Detect browser back button
+window.addEventListener("popstate", function () {
+
+    if (warningShown) return;
+
+    warningShown = true;
+
+    backWarning.classList.add("active");
+
+});
+
+// Stay button
+stayBtn.addEventListener("click", function () {
+
+    backWarning.classList.remove("active");
+
+    // Restore the history entry
+    history.pushState({ chaosgate: true }, "", location.href);
+
+    warningShown = false;
+
+});
+
+leaveBtn.addEventListener("click", function () {
+
+    document.getElementById("emotionalMessage").textContent =
+        "Wait... Don't give up on us! Are you sure you want to leave?";
+
+    leaveBtn.textContent = "I REALLY WANT TO LEAVE";
+
+    stayBtn.textContent = "Okay, I'll Stay ❤️";
+
+});
