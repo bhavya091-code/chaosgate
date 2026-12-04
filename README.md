@@ -20,13 +20,6 @@
 - **Fake Advertisements & Statistics:** Unnecessary distractions.
 - **Crawling Snakes:** Random animated interruptions.
 
-## 🛠️ Tech Stack
-
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- DOM Manipulation
-- Browser APIs
 
 ## 🏗️ Project Architecture
 
